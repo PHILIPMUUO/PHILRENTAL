@@ -23,7 +23,7 @@
             --ke-white: #FFFFFF;
             --primary: var(--ke-green);
             --danger: var(--ke-red);
-            --dark: var(--dark);
+            --dark: #1e293b;
             --bg-light: #f8fafc;
             --text-muted: #64748b;
             --sidebar-width: 260px;
@@ -51,13 +51,14 @@
         .btn-outline { border: 2px solid var(--primary); background:transparent; color:var(--primary); }
         .btn-outline:hover { background: var(--primary); color: white; }
         .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+        .btn-upgrade { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; }
 
         /* --- LAYOUTS --- */
         #app-wrapper { display: flex; width: 100%; flex: 1; flex-direction: column; }
         
         /* Header */
         .public-header {
-            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px);
+            background: rgba(255,255,255, 0.98); backdrop-filter: blur(10px);
             padding: 1rem 5%; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--ke-red);
             display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
@@ -75,12 +76,13 @@
             transition: transform 0.3s ease;
         }
         .sidebar-brand { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; color: white; }
-        .sidebar-user { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 2rem; padding-left: 34px; }
+        .sidebar-user { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 2rem; padding-left: 34px; display:flex; justify-content:space-between; align-items:center; }
         .sidebar-link {
             padding: 1rem; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 1rem;
             color: #cbd5e1; transition: 0.3s; margin-bottom: 5px;
         }
         .sidebar-link:hover, .sidebar-link.active { background: var(--primary); color: white; }
+        .sidebar-link.disabled { opacity: 0.5; cursor: not-allowed; } /* Added for plan gating */
         .sidebar-link i { width: 24px; text-align: center; }
         .main-content { flex: 1; padding: 2rem; overflow-y: auto; background: #f1f5f9; margin-left: 0; transition: 0.3s; }
         .has-sidebar .main-content { margin-left: var(--sidebar-width); }
@@ -96,19 +98,15 @@
             .sidebar.active { transform: translateX(0); }
             .sidebar-overlay.open { display: block; }
             .has-sidebar .main-content { margin-left: 0; }
-            .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .grid-3, .grid-4, .pricing-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 2rem; }
         }
 
         /* --- HOMEPAGE SECTIONS --- */
         .hero {
             text-align: center; padding: 8rem 1rem 4rem; 
-            /* Responsive Background Image */
             background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            position: relative; overflow: hidden;
+            background-size: cover; background-position: center; color: white; position: relative; overflow: hidden;
         }
         .hero::before { content: ''; position: absolute; top:0; left:0; width:100%; height:10px; background: linear-gradient(to right, var(--ke-black) 33%, var(--ke-red) 33%, var(--ke-red) 66%, var(--ke-green) 66%); }
         .hero h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1.5rem; font-weight: 800; color: white; text-shadow: 0 4px 6px rgba(0,0,0,0.3); }
@@ -121,6 +119,15 @@
 
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
         .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+        
+        /* New Homepage Styles */
+        .steps-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; margin-bottom: 3rem; }
+        .step-card { flex: 1; min-width: 250px; text-align: center; position: relative; background: white; padding: 2rem; border-radius: 16px; box-shadow: var(--shadow); }
+        .step-number {
+            width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700;
+            margin: 0 auto 1.5rem; box-shadow: 0 10px 20px rgba(0, 102, 0, 0.3);
+        }
         
         .feature-card {
             background: white; padding: 2.5rem 2rem; border-radius: 16px; box-shadow: var(--shadow);
@@ -136,6 +143,22 @@
         .prop-img img { width: 100%; height: 100%; object-fit: cover; }
         .prop-body { padding: 1.5rem; }
         .prop-price { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+
+        /* Pricing Styles */
+        .pricing-section { padding: 5rem 5%; text-align: center; background: #f8fafc; }
+        .pricing-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 3rem; }
+        .pricing-card {
+            flex: 1; min-width: 280px; max-width: 350px; background: white; padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(0,0,0,0.05);
+            transition: 0.3s; position: relative; overflow: hidden; box-shadow: var(--shadow);
+        }
+        .pricing-card.popular { border: 2px solid var(--primary); box-shadow: 0 10px 30px rgba(0, 102, 0, 0.15); transform: scale(1.02); }
+        .pricing-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--dark); }
+        .price { font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 1.5rem; }
+        .price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .features-list { list-style: none; text-align: left; margin-bottom: 2rem; }
+        .features-list li { padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; color: var(--text-muted); }
+        .features-list li i { color: var(--primary); margin-right: 10px; }
+        .badge-plan { position: absolute; top: 15px; right: -30px; background: var(--primary); color: white; padding: 5px 30px; transform: rotate(45deg); font-size: 0.8rem; font-weight: bold; }
 
         .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: white; padding: 3rem; border-radius: 16px; box-shadow: var(--shadow); }
         @media(max-width:768px) { .contact-grid { grid-template-columns: 1fr; } }
@@ -154,7 +177,7 @@
         .card { background: white; border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); border: 1px solid #e2e8f0; margin-bottom: 1.5rem; }
         .stat-card { border-left: 5px solid var(--primary); display: flex; justify-content: space-between; align-items: center; }
         .stat-card h3 { font-size: 2.5rem; font-weight: 700; line-height: 1; }
-        .stat-card p { color: var(--text-muted); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        .stat-card p { color: var(--text-muted); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; font-weight: 700; }
 
         /* Tables & Forms */
         .form-group { margin-bottom: 1.2rem; }
@@ -179,7 +202,7 @@
         .img-preview-box { position: relative; width: 80px; height: 80px; border: 2px dashed #cbd5e1; border-radius: 8px; overflow: hidden; cursor: pointer; }
         .img-preview-box img { width: 100%; height: 100%; object-fit: cover; }
         .img-preview-box.cover { border: 3px solid var(--primary); box-shadow: 0 0 0 2px white; }
-        .img-preview-box.cover::after { content: 'COVER'; position: absolute; top:0; left:0; background:var(--primary); color:white; font-size:0.6rem; padding:2px 4px; }
+        .img-preview-box.cover::after { content: 'COVER'; position: absolute; top: 0; left: 0; background: var(--primary); color: white; font-size: 0.6rem; padding: 2px 4px; }
 
         /* Chat Tabs */
         .chat-tabs { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.5rem; overflow-x: auto;}
@@ -218,12 +241,41 @@
 
     <script>
         // ==========================================
-        // DATA & STATE
+        // DATA & STATE (INTEGRATED PLAN LOGIC)
         // ==========================================
-        const DB_KEY = 'propman_ke_v3';
+        const DB_KEY = 'propman_ke_v4';
+        
+        // PLAN DEFINITIONS
+        const PLANS = {
+            free: {
+                name: "Starter (Free)",
+                price: "0",
+                maxProperties: 1,
+                maintenance: false,
+                chat: false,
+                transactions: false
+            },
+            basic: {
+                name: "Basic",
+                price: "500",
+                maxProperties: 5,
+                maintenance: true,
+                chat: true,
+                transactions: true
+            },
+            premium: {
+                name: "Premium",
+                price: "1500",
+                maxProperties: 9999,
+                maintenance: true,
+                chat: true,
+                transactions: true
+            }
+        };
+
         const defaultState = {
             users: [
-                { id: 'u_admin', username: 'admin', password: 'admin123', role: 'admin', name: 'Philip', status: 'active' } 
+                { id: 'u_admin', username: 'admin', password: 'admin123', role: 'admin', name: 'Philip', status: 'active', plan: 'premium' } 
             ],
             properties: [], 
             maintenance: [],
@@ -253,7 +305,7 @@
             if (view === 'logout') { db.session = null; saveDB(); showToast('Logged out', 'success'); return router('home'); }
 
             // Auth Guard
-            if (['dashboard', 'admin-dashboard', 'approvals', 'properties', 'maintenance', 'landlords', 'tenants', 'listings', 'revenue', 'transactions', 'chat'].includes(view) && !user) {
+            if (['dashboard', 'admin-dashboard', 'approvals', 'properties', 'maintenance', 'landlords', 'tenants', 'listings', 'revenue', 'transactions', 'chat', 'pricing'].includes(view) && !user) {
                 showToast('Login first', 'error'); return router('auth', 'login');
             }
 
@@ -261,7 +313,7 @@
             if (view === 'auth') { app.innerHTML = renderAuth(subView); return; }
 
             // --- PRIVATE VIEWS ---
-            if (['dashboard', 'admin-dashboard', 'approvals', 'properties', 'maintenance', 'landlords', 'tenants', 'listings', 'revenue', 'transactions', 'chat'].includes(view)) {
+            if (['dashboard', 'admin-dashboard', 'approvals', 'properties', 'maintenance', 'landlords', 'tenants', 'listings', 'revenue', 'transactions', 'chat', 'pricing'].includes(view)) {
                 app.innerHTML = `
                     <div class="sidebar-layout has-sidebar">
                         ${renderSidebar(user)}
@@ -275,7 +327,7 @@
                 return;
             }
 
-            // --- PUBLIC VIEWS ---
+            // --- PUBLIC VIEWS (ENHANCED) ---
             app.innerHTML = getPublicView(view, subView);
             
             setTimeout(() => {
@@ -290,10 +342,16 @@
             document.querySelector('.sidebar-overlay').classList.toggle('open');
         };
 
+        // ==========================================
+        // SIDEBAR (INTEGRATED PLAN GATING)
+        // ==========================================
         function renderSidebar(user) {
             // Common Dashboard Link
             let dashLink = user.role === 'admin' ? 'admin-dashboard' : 'dashboard';
             
+            // Get Plan Config
+            const currentPlan = PLANS[user.plan] || PLANS.free;
+
             // Admin Sidebar
             if (user.role === 'admin') return `
                 <aside class="sidebar">
@@ -308,19 +366,38 @@
                     <div style="margin-top:auto"><button class="btn btn-danger" style="width:100%" onclick="router('logout')">Logout</button></div>
                 </aside>`;
             
-            // Landlord Sidebar
-            if (user.role === 'landlord') return `
+            // Landlord Sidebar (With Plan Logic)
+            if (user.role === 'landlord') {
+                return `
                 <aside class="sidebar">
                     <div class="sidebar-brand"><i class="fa-solid fa-building-user"></i> Landlord</div>
-                    <div class="sidebar-user">Hello, <strong>${user.name}</strong></div>
+                    <div class="sidebar-user">
+                        <span>Hello, <strong>${user.name}</strong></span>
+                        <span style="font-size:0.7rem; background:rgba(255,255,255,0.1); padding:2px 6px; border-radius:4px;">${currentPlan.name}</span>
+                    </div>
                     <div class="sidebar-link" onclick="router('${dashLink}')" id="nav-${dashLink}"><i class="fa-solid fa-gauge-high"></i> Dashboard</div>
                     <div class="sidebar-link" onclick="router('properties')" id="nav-properties"><i class="fa-solid fa-house"></i> Properties</div>
                     <div class="sidebar-link" onclick="router('tenants')" id="nav-tenants"><i class="fa-solid fa-users"></i> Tenants</div>
-                    <div class="sidebar-link" onclick="router('transactions')" id="nav-transactions"><i class="fa-solid fa-file-invoice-dollar"></i> Transactions</div>
-                    <div class="sidebar-link" onclick="router('maintenance')" id="nav-maintenance"><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance</div>
-                    <div class="sidebar-link" onclick="router('chat', 'inbox')" id="nav-chat"><i class="fa-solid fa-comments"></i> Messages</div>
+                    
+                    <!-- GATED FEATURES -->
+                    ${currentPlan.transactions ? 
+                        `<div class="sidebar-link" onclick="router('transactions')" id="nav-transactions"><i class="fa-solid fa-file-invoice-dollar"></i> Transactions</div>` : 
+                        `<div class="sidebar-link disabled" onclick="showUpgradeModal('Transactions Locked', 'Upgrade to Basic or Premium to manage financials.')" title="Upgrade Required"><i class="fa-solid fa-file-invoice-dollar"></i> Transactions <i class="fa-solid fa-lock" style="margin-left:auto; font-size:0.8rem;"></i></div>`
+                    }
+                    
+                    ${currentPlan.maintenance ? 
+                        `<div class="sidebar-link" onclick="router('maintenance')" id="nav-maintenance"><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance</div>` : 
+                        `<div class="sidebar-link disabled" onclick="showUpgradeModal('Maintenance Locked', 'Upgrade to Basic or Premium to manage repairs.')" title="Upgrade Required"><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance <i class="fa-solid fa-lock" style="margin-left:auto; font-size:0.8rem;"></i></div>`
+                    }
+
+                    ${currentPlan.chat ? 
+                        `<div class="sidebar-link" onclick="router('chat', 'inbox')" id="nav-chat"><i class="fa-solid fa-comments"></i> Messages</div>` : 
+                        `<div class="sidebar-link disabled" onclick="showUpgradeModal('Chat Locked', 'Upgrade to Basic or Premium to contact tenants.')" title="Upgrade Required"><i class="fa-solid fa-comments"></i> Messages <i class="fa-solid fa-lock" style="margin-left:auto; font-size:0.8rem;"></i></div>`
+                    }
+
                     <div style="margin-top:auto"><button class="btn btn-danger" style="width:100%" onclick="router('logout')">Logout</button></div>
                 </aside>`;
+            }
             
             // Tenant Sidebar
             return `
@@ -340,7 +417,27 @@
         }
 
         // ==========================================
-        // PUBLIC VIEW RENDERER
+        // UPGRADE MODAL (NEW)
+        // ==========================================
+        function showUpgradeModal(title, message) {
+            const container = document.getElementById('popup-container');
+            container.innerHTML = `
+                <div class="popup-overlay open" onclick="if(event.target===this)document.getElementById('popup-container').innerHTML=''">
+                    <div class="popup-content" style="text-align:center;">
+                        <i class="fa-solid fa-lock" style="font-size:3rem; color:var(--danger); margin-bottom:1rem;"></i>
+                        <h2 style="color:var(--dark); margin-bottom:0.5rem;">${title}</h2>
+                        <p style="color:var(--text-muted); font-size:1.1rem;">${message}</p>
+                        <div style="margin-top:2rem;">
+                            <button class="btn btn-upgrade" style="width:100%" onclick="router('home', 'pricing'); document.getElementById('popup-container').innerHTML=''">
+                                <i class="fa-solid fa-rocket"></i> Upgrade Now
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        // ==========================================
+        // PUBLIC VIEW RENDERER (ENHANCED HOMEPAGE)
         // ==========================================
         function getPublicView(view, anchor) {
             const props = db.properties.filter(p => p.status === 'approved' && (p.isAvailable || p.type === 'multi'));
@@ -355,6 +452,7 @@
 
                     <nav class="nav-menu">
                         <div class="nav-link" onclick="router('home')">Home</div>
+                        <div class="nav-link" onclick="router('home', 'pricing')">Pricing</div>
                         <div class="nav-link" onclick="router('home', 'about')">About</div>
                         <div class="nav-link" onclick="router('home', 'contact')">Contact</div>
                         ${!getCurrentUser() 
@@ -371,17 +469,82 @@
                     </p>
                     <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
                         <button class="btn btn-primary" onclick="router('listings')">Browse Listings</button>
-                        <button class="btn btn-outline" style="color:white; border-color:white;" onclick="router('auth', 'register')">Join as Landlord</button>
+                        <button class="btn btn-outline" style="color:white; border-color:white;" onclick="router('home', 'pricing')">View Plans</button>
                     </div>
                 </section>
 
-                <!-- ABOUT / MISSION -->
-                <section class="section" id="about" style="background:white;">
+                <!-- HOW IT WORKS -->
+                <section class="section">
+                    <div class="section-title fade-in">
+                        <h2>How It <span>Works</span></h2>
+                        <div class="line"></div>
+                    </div>
+                    <div class="steps-container fade-in">
+                        <div class="step-card">
+                            <div class="step-number"><i class="fa-solid fa-plus"></i></div>
+                            <h3>List Property</h3>
+                            <p style="color:var(--text-muted);">Landlords add properties with photos, maps, and rent details. Admin approves listings quickly.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number"><i class="fa-solid fa-user-check"></i></div>
+                            <h3>Tenants Join</h3>
+                            <p style="color:var(--text-muted);">Tenants browse verified listings, connect with landlords, and move in seamlessly.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            <h3>Collect Rent</h3>
+                            <p style="color:var(--text-muted);">Generate invoices, track payments via M-Pesa/Cash, and manage maintenance requests.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- WHY CHOOSE US -->
+                <section class="section" style="background:white;">
+                    <div class="section-title fade-in">
+                        <h2>Why Choose <span>Us?</span></h2>
+                        <div class="line"></div>
+                    </div>
+                    <div class="grid-3 fade-in">
+                        <div class="feature-card">
+                            <i class="fa-solid fa-map-location-dot feature-icon icon-green"></i>
+                            <h3>Interactive Maps</h3>
+                            <p style="color:var(--text-muted);">Pin exact locations of your properties on map for easy tenant discovery.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-comments-dollar feature-icon icon-blue"></i>
+                            <h3>Maintenance Tracker</h3>
+                            <p style="color:var(--text-muted);">Tenants report issues instantly. Landlords track repair status in real-time.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-file-invoice-dollar feature-icon icon-gold"></i>
+                            <h3>Smart Invoicing</h3>
+                            <p style="color:var(--text-muted);">Automate rent collection, track dues, and generate PDF receipts automatically.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-layer-group feature-icon icon-green"></i>
+                            <h3>Multi-Room Support</h3>
+                            <p style="color:var(--text-muted);">Manage single apartments or entire multi-room plots from a single dashboard.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-comments feature-icon icon-red"></i>
+                            <h3>Secure Chat</h3>
+                            <p style="color:var(--text-muted);">Built-in messaging system with file attachments for landlord-tenant communication.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fa-solid fa-crown feature-icon icon-gold"></i>
+                            <h3>Scalable Plans</h3>
+                            <p style="color:var(--text-muted);">Start for free. Upgrade to unlock advanced analytics and unlimited properties.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ABOUT / MISSION / VISION -->
+                <section class="section" id="about">
                     <div class="section-title fade-in">
                         <h2>About <span>PropMan</span></h2>
                         <div class="line"></div>
                     </div>
-                    <div class="grid-3">
+                    <div class="grid-3" style="text-align: center;">
                         <div class="feature-card fade-in" style="animation-delay: 0.1s;">
                             <i class="fa-solid fa-bullseye feature-icon icon-green"></i>
                             <h3>Our Mission</h3>
@@ -394,7 +557,7 @@
                         </div>
                         <div class="feature-card fade-in" style="animation-delay: 0.3s;">
                             <i class="fa-solid fa-gem feature-icon icon-gold"></i>
-                            <h3>Our Values</h3>
+                            <h3>Core Values</h3>
                             <p style="color:var(--text-muted); margin-top:1rem;">Integrity, Transparency, Innovation, and deep respect for our customers.</p>
                         </div>
                     </div>
@@ -417,6 +580,55 @@
                                 </div>
                             </div>
                         `).join('') : '<div style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No approved listings available yet.</div>'}
+                    </div>
+                </section>
+
+                <!-- PRICING SECTION (INTEGRATED) -->
+                <section class="pricing-section" id="pricing">
+                    <div class="section-title fade-in">
+                        <h2>Simple <span>Pricing</span></h2>
+                        <div class="line"></div>
+                    </div>
+                    <div class="pricing-grid">
+                        <!-- Free Plan -->
+                        <div class="pricing-card fade-in">
+                            <h3>Starter</h3>
+                            <div class="price">KES 0 <span>/mo</span></div>
+                            <ul class="features-list">
+                                <li><i class="fa-solid fa-check"></i> <strong>1 Property</strong></li>
+                                <li><i class="fa-solid fa-xmark" style="color:#cbd5e1; margin-right:10px;"></i> Maintenance System</li>
+                                <li><i class="fa-solid fa-xmark" style="color:#cbd5e1; margin-right:10px;"></i> Messaging</li>
+                                <li><i class="fa-solid fa-xmark" style="color:#cbd5e1; margin-right:10px;"></i> Transaction History</li>
+                            </ul>
+                            <button class="btn btn-outline" style="width:100%" onclick="router('auth', 'register')">Get Started</button>
+                        </div>
+
+                        <!-- Basic Plan -->
+                        <div class="pricing-card popular fade-in">
+                            <div class="badge-plan">POPULAR</div>
+                            <h3>Basic</h3>
+                            <div class="price">KES 500 <span>/mo</span></div>
+                            <ul class="features-list">
+                                <li><i class="fa-solid fa-check"></i> <strong>5 Properties</strong></li>
+                                <li><i class="fa-solid fa-check"></i> Maintenance System</li>
+                                <li><i class="fa-solid fa-check"></i> Tenant Chat</li>
+                                <li><i class="fa-solid fa-check"></i> Basic Transactions</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width:100%" onclick="router('auth', 'register')">Choose Basic</button>
+                        </div>
+
+                        <!-- Premium Plan -->
+                        <div class="pricing-card fade-in">
+                            <h3>Premium</h3>
+                            <div class="price">KES 1500 <span>/mo</span></div>
+                            <ul class="features-list">
+                                <li><i class="fa-solid fa-check"></i> <strong>Unlimited Properties</strong></li>
+                                <li><i class="fa-solid fa-check"></i> Priority Maintenance</li>
+                                <li><i class="fa-solid fa-check"></i> Advanced Analytics</li>
+                                <li><i class="fa-solid fa-check"></i> PDF Receipts</li>
+                            </ul>
+                            <button class="btn btn-upgrade" style="width:100%" onclick="router('auth', 'register')">Go Premium</button>
+                        </div>
                     </div>
                 </section>
 
@@ -463,6 +675,7 @@
                                 <li><a href="#" onclick="router('home')">Home</a></li>
                                 <li><a href="#" onclick="router('home', 'about')">About Us</a></li>
                                 <li><a href="#" onclick="router('listings')">Listings</a></li>
+                                <li><a href="#" onclick="router('home', 'pricing')">Pricing</a></li>
                             </ul>
                         </div>
                         <div class="footer-col">
@@ -515,7 +728,8 @@
                 } else { showToast('Invalid credentials', 'error'); }
             } else {
                 if (db.users.find(usr => usr.username === u)) return showToast('Username taken', 'error');
-                db.users.push({ id: generateId(), username: u, password: p, name: d.get('name'), role: 'landlord', status: 'pending' });
+                // Default new landlords to 'free' plan. Admin can upgrade them later.
+                db.users.push({ id: generateId(), username: u, password: p, name: d.get('name'), role: 'landlord', status: 'pending', plan: 'free' });
                 saveDB();
                 showToast('Registration sent to Admin', 'success');
                 router('auth', 'login');
@@ -710,33 +924,63 @@
 
 
         // ==========================================
-        // LANDLORD FUNCTIONS (MAP, RENT, TRANS)
+        // LANDLORD FUNCTIONS (MAP, RENT, TRANS) + PLAN LIMITS
         // ==========================================
         let tempImages = [];
         let tempRooms = [];
         let tempCoords = { lat: -1.2921, lng: 36.8219 }; 
 
         function renderLandlordDashboard(user) {
+            const plan = PLANS[user.plan];
             const myProps = db.properties.filter(p => p.landlordId === user.id);
             const requests = db.maintenance.filter(m => m.landlordId === user.id && m.status === 'open');
-            // Calculate pending revenue
             const myInvoices = db.invoices.filter(inv => {
                 const tenant = db.users.find(u => u.id === inv.tenantId);
                 return tenant && tenant.landlordId === user.id;
             });
             const unpaid = myInvoices.filter(i => i.status === 'unpaid').length;
 
-            return `<div class="fade-in"><h2>Dashboard</h2><div class="grid-3" style="margin-top:2rem;">
-                <div class="card stat-card"><div><h3>${myProps.length}</h3><p>Properties</p></div></div>
-                <div class="card stat-card" style="border-color:var(--ke-red)"><div><h3>${requests.length}</h3><p>Open Requests</p></div></div>
-                <div class="card stat-card" style="border-color:orange"><div><h3>${unpaid}</h3><p>Pending Payments</p></div></div>
-            </div></div>`;
+            // Usage Bar Logic
+            const usagePercent = (myProps.length / plan.maxProperties) * 100;
+            const isFull = myProps.length >= plan.maxProperties;
+
+            return `<div class="fade-in">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+                    <h2>Dashboard</h2>
+                    <span class="badge" style="background:var(--primary); color:white; font-size:0.9rem;">${plan.name}</span>
+                </div>
+                
+                <div class="card" style="margin-bottom:2rem;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                        <small>Property Usage</small>
+                        <small>${myProps.length} / ${plan.maxProperties === 9999 ? 'Unlimited' : plan.maxProperties}</small>
+                    </div>
+                    <div style="width:100%; height:10px; background:#e2e8f0; border-radius:5px; overflow:hidden;">
+                        <div style="width:${Math.min(usagePercent, 100)}%; height:100%; background:${isFull ? 'var(--danger)' : 'var(--primary)'};"></div>
+                    </div>
+                </div>
+
+                <div class="grid-3" style="margin-top:2rem;">
+                    <div class="card stat-card"><div><h3>${myProps.length}</h3><p>Properties</p></div></div>
+                    ${plan.maintenance ? `<div class="card stat-card" style="border-color:var(--ke-red)"><div><h3>${requests.length}</h3><p>Open Requests</p></div></div>` : ''}
+                    ${plan.transactions ? `<div class="card stat-card" style="border-color:orange"><div><h3>${unpaid}</h3><p>Pending Payments</p></div></div>` : ''}
+                </div>
+            </div>`;
         }
 
         function renderProperties(user) {
             const myProps = db.properties.filter(p => p.landlordId === user.id);
+            const plan = PLANS[user.plan];
+            const canAdd = myProps.length < plan.maxProperties;
+
             return `<div class="fade-in">
-                <div style="display:flex; justify-content:space-between; align-items:center;"><h2>Properties</h2> <button class="btn btn-primary" onclick="openPropPopup()">Add Property</button></div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2>Properties</h2> 
+                    ${canAdd 
+                        ? `<button class="btn btn-primary" onclick="openPropPopup()">Add Property</button>`
+                        : `<button class="btn btn-upgrade" onclick="showUpgradeModal('Property Limit Reached', 'Your plan allows ' + plan.maxProperties + ' properties. Upgrade to add more.')">Upgrade Limit</button>`
+                    }
+                </div>
                 <div class="grid-3" style="margin-top:2rem;">
                     ${myProps.map(p => `<div class="prop-card"><div class="prop-img"><img src="${p.images[p.coverIndex] || p.defaultImg}"></div>
                         <div style="padding:1rem;"><div style="font-weight:700;">${p.title}</div><div style="font-size:0.8rem; color:var(--text-muted);">${p.type === 'multi' ? 'Multi-Room Plot' : 'Single Unit'}</div>
@@ -750,6 +994,15 @@
 
         function openPropPopup(id = null) {
             const user = getCurrentUser();
+            // If limit reached, don't allow opening edit (safety check) but allow edit for existing props
+            const myPropCount = db.properties.filter(p => p.landlordId === user.id).length;
+            const plan = PLANS[user.plan];
+            
+            if(!id && myPropCount >= plan.maxProperties) {
+                showUpgradeModal('Limit Reached', 'Cannot add more properties on this plan.');
+                return;
+            }
+
             const p = id ? db.properties.find(x => x.id === id) : null;
             tempImages = p ? [...p.images] : [];
             tempRooms = p && p.type === 'multi' ? [...p.rooms] : [];
@@ -777,7 +1030,7 @@
                                 <div id="propMap"></div>
                                 <input type="hidden" name="lat" id="mapLat" value="${tempCoords.lat}">
                                 <input type="hidden" name="lng" id="mapLng" value="${tempCoords.lng}">
-                                <p class="map-hint">Click on the map to pin the exact location.</p>
+                                <p class="map-hint">Click on map to pin exact location.</p>
                             </div>
                             <div class="form-group"><label class="form-label">Images (Max 5)</label><input type="file" id="propImageInput" class="form-input" multiple accept="image/*" onchange="handleImageSelect(event)"><div class="image-preview-container" id="imagePreview"></div><small style="color:var(--danger)">Use small images (&lt;500KB).</small></div>
                             <div id="roomSection" style="display:${p && p.type === 'multi' ? 'block' : 'none'}; background:#f8fafc; padding:1rem; border-radius:8px;">
@@ -892,6 +1145,7 @@
             let propId, roomId = null, rent = 0; 
             if(val.startsWith('single-')) { propId = val.split('-')[1]; const p = db.properties.find(x => x.id === propId); rent = p.price; } 
             else { const parts = val.split('|'); propId = parts[1]; roomId = parts[0].split('-')[1]; const p = db.properties.find(x => x.id === propId); const r = p.rooms.find(x => x.id === roomId); rent = r.price; }
+            // Connection to landlord (user.id) is preserved here
             db.users.push({ id: tid, username: d.get('username'), password: d.get('password'), name: d.get('name'), role: 'tenant', landlordId: user.id, propertyId: propId, roomId: roomId, status: 'active' });
             const prop = db.properties.find(p => p.id === propId);
             if(roomId) { const room = prop.rooms.find(r => r.id === roomId); room.status = 'occupied'; room.tenantId = tid; } else { prop.isAvailable = false; prop.tenantId = tid; }
@@ -899,10 +1153,10 @@
         };
 
         // ==========================================
-        // TRANSACTION MANAGEMENT (ENHANCED)
+        // TRANSACTION MANAGEMENT (INTEGRATED)
         // ==========================================
         function renderTransactions(user) {
-            // Landlord sees all invoices for their tenants
+            // This will only render if plan allows (handled in getPrivateView logic)
             const myInvoices = db.invoices.filter(inv => {
                 const tenant = db.users.find(u => u.id === inv.tenantId);
                 return tenant && tenant.landlordId === user.id;
@@ -937,62 +1191,6 @@
             </div>`;
         }
 
-        window.confirmPayment = (id) => {
-            const inv = db.invoices.find(i => i.id === id);
-            if(inv) {
-                inv.status = 'paid';
-                inv.paidDate = new Date().toISOString();
-                saveDB();
-                showToast('Payment Confirmed', 'success');
-                router('transactions'); // Refresh
-            }
-        };
-
-        // ==========================================
-        // TENANT DASHBOARD
-        // ==========================================
-        function renderTenantDashboard(user) {
-            const myInvoices = db.invoices.filter(i => i.tenantId === user.id).sort((a,b) => new Date(b.date) - new Date(a.date));
-            const myProp = db.properties.find(p => p.id === user.propertyId);
-            return `<div class="fade-in"><h2>My Dashboard</h2>
-                ${myProp ? `<div class="card" style="margin-top:1rem;"><h3>My Unit</h3><p>${myProp.title} ${user.roomId ? '- Room ' + myProp.rooms.find(r=>r.id===user.roomId).name : ''}</p><p class="text-muted"><small><i class="fa-solid fa-map-pin"></i> ${myProp.address}</small></p></div>` : ''}
-                <div class="card" style="margin-top:1.5rem;"><h3>My Transactions</h3><div class="table-container">
-                    <table><thead><tr><th>Desc</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>
-                        ${myInvoices.map(inv => `<tr><td>${inv.description} (Due: ${inv.due})</td><td>${formatCurrency(inv.amount)}</td><td><span class="badge ${inv.status === 'paid' ? 'badge-paid' : 'badge-due'}">${inv.status}</span></td>
-                            <td>${inv.status === 'unpaid' ? `<button class="btn btn-sm btn-primary" onclick="payInvoice('${inv.id}')">Pay Now</button>` : ''}
-                            ${inv.status === 'paid' ? `<button class="btn btn-sm btn-outline" onclick="downloadReceipt('${inv.id}')"><i class="fa-solid fa-file-pdf"></i> Receipt</button>` : ''}
-                        </td></tr>`).join('') || '<tr><td colspan="4">No invoices.</td></tr>'}
-                    </tbody></table></div>
-                    <button class="btn btn-danger" style="margin-top:1rem;" onclick="openReqMaintPopup()">Report Issue</button>
-                </div></div>`;
-        }
-        window.payInvoice = (id) => { 
-            if(confirm('Confirm payment via M-Pesa/Card?')) {
-                const inv = db.invoices.find(i => i.id === id); 
-                if(inv) { inv.status = 'paid'; inv.paidDate = new Date().toISOString(); saveDB(); router('dashboard'); showToast('Payment Successful', 'success'); }
-            }
-        };
-
-        // ==========================================
-        // MAINTENANCE & INVOICES
-        // ==========================================
-        function openInvoicePopup(tenantId, tenantName, defaultRent) {
-            const content = `<div class="popup-overlay open"><div class="popup-content">
-                <h2>Create Invoice</h2><form onsubmit="handleCreateInvoice(event)">
-                    <input type="hidden" name="tenantId" value="${tenantId}"><p>Tenant: <strong>${tenantName}</strong></p>
-                    <div class="form-group"><label class="form-label">Amount (KES)</label><input type="number" name="amount" class="form-input" value="${defaultRent}" required></div>
-                    <div class="form-group"><label class="form-label">Due Date</label><input type="date" name="due" class="form-input" required></div>
-                    <div class="form-group"><label class="form-label">Description</label><input name="desc" class="form-input" value="Monthly Rent" required></div>
-                    <button class="btn btn-primary" style="width:100%">Generate Invoice</button>
-                </form></div></div>`;
-            document.getElementById('popup-container').innerHTML = content;
-        }
-        window.handleCreateInvoice = (e) => {
-            e.preventDefault(); const d = new FormData(e.target);
-            db.invoices.push({ id: generateId(), tenantId: d.get('tenantId'), amount: d.get('amount'), due: d.get('due'), description: d.get('desc'), status: 'unpaid', date: new Date().toISOString() });
-            saveDB(); closePopup(); showToast('Invoice Created', 'success');
-        };
-
         function renderMaintenance(user) {
             const requests = db.maintenance.filter(m => m.landlordId === user.id);
             return `<div class="fade-in"><h2>Maintenance Requests</h2><div class="card" style="margin-top:1.5rem;">
@@ -1003,6 +1201,58 @@
                 </tbody></table></div></div>`;
         }
 
+        function openInvoicePopup(tenantId, tenantName, defaultRent) {
+            const content = `<div class="popup-overlay open"><div class="popup-content"><h2>Create Invoice</h2><form onsubmit="handleCreateInvoice(event)">
+                <input type="hidden" name="tenantId" value="${tenantId}"><p>Tenant: <strong>${tenantName}</strong></p>
+                <div class="form-group"><label class="form-label">Amount (KES)</label><input type="number" name="amount" class="form-input" value="${defaultRent}" required></div>
+                <div class="form-group"><label class="form-label">Due Date</label><input type="date" name="due" class="form-input" required></div>
+                <div class="form-group"><label class="form-label">Description</label><input name="desc" class="form-input" value="Monthly Rent" required></div>
+                <button class="btn btn-primary" style="width:100%">Generate Invoice</button>
+            </form></div></div>`;
+            document.getElementById('popup-container').innerHTML = content;
+        }
+        window.handleCreateInvoice = (e) => {
+            e.preventDefault(); const d = new FormData(e.target);
+            db.invoices.push({ id: generateId(), tenantId: d.get('tenantId'), amount: d.get('amount'), due: d.get('due'), description: d.get('desc'), status: 'unpaid', date: new Date().toISOString() });
+            saveDB(); closePopup(); showToast('Invoice Created', 'success');
+        };
+        window.confirmPayment = (id) => {
+            const inv = db.invoices.find(i => i.id === id);
+            if(inv) {
+                inv.status = 'paid';
+                inv.paidDate = new Date().toISOString();
+                saveDB();
+                showToast('Payment Confirmed', 'success');
+                router('transactions'); // Refresh
+            }
+        };
+        window.updateMaintStatus = (id, status) => { const m = db.maintenance.find(x => x.id === id); if(m) { m.status = status; saveDB(); router('maintenance'); }};
+        window.deleteMaint = (id) => { if(confirm('Delete?')) { db.maintenance = db.maintenance.filter(m => m.id !== id); saveDB(); router('maintenance'); }};
+        window.deleteProp = (id) => { if(confirm('Delete?')) { db.properties = db.properties.filter(p => p.id !== id); saveDB(); router('properties'); }};
+        window.deleteUser = (id) => { if(confirm('Delete user?')) { db.users = db.users.filter(u => u.id !== id); saveDB(); router('tenants'); }};
+
+        // ==========================================
+        // TENANT DASHBOARD
+        // ==========================================
+        function renderTenantDashboard(user) {
+            const myInvoices = db.invoices.filter(i => i.tenantId === user.id).sort((a,b) => new Date(b.date) - new Date(a.date));
+            const myProp = db.properties.find(p => p.id === user.propertyId);
+            const paidTotal = myInvoices.filter(i => i.status === 'paid').reduce((sum, i) => sum + parseFloat(i.amount), 0);
+            const dueTotal = myInvoices.filter(i => i.status === 'unpaid').reduce((sum, i) => sum + parseFloat(i.amount), 0);
+            return `<div class="fade-in"><h2>My Dashboard</h2>
+                ${myProp ? `<div class="card" style="margin-top:1rem;"><h3>My Unit</h3><p>${myProp.title} ${user.roomId ? '- Room ' + myProp.rooms.find(r=>r.id===user.roomId).name : ''}</p><p class="text-muted"><small><i class="fa-solid fa-map-pin"></i> ${myProp.address}</small></p></div>` : ''}
+                <div class="card" style="margin-top:1.5rem;"><h3>My Transactions</h3><div class="table-container">
+                    <table><thead><tr><th>Date</th><th>Desc</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>
+                        ${myInvoices.map(inv => `<tr><td>${new Date(inv.date).toLocaleDateString()}</td><td>${inv.description} ${inv.status === 'unpaid' ? `(Due: ${inv.due})` : ''}</td><td>${formatCurrency(inv.amount)}</td><td><span class="badge ${inv.status === 'paid' ? 'badge-paid' : 'badge-due'}">${inv.status}</span></td>
+                            <td>${inv.status === 'unpaid' ? `<button class="btn btn-sm btn-primary" onclick="payInvoice('${inv.id}')">Pay Now</button>` : ''}
+                            ${inv.status === 'paid' ? `<button class="btn btn-sm btn-outline" onclick="downloadReceipt('${inv.id}')"><i class="fa-solid fa-file-pdf"></i> Receipt</button>` : ''}
+                        </td></tr>`).join('') || '<tr><td colspan="5">No invoices.</td></tr>'}
+                    </tbody></table></div>
+                    <button class="btn btn-danger" style="margin-top:1rem;" onclick="openReqMaintPopup()">Report Issue</button>
+                </div></div>`;
+        }
+        window.payInvoice = (id) => { 
+            if(confirm('Confirm payment via M-Pesa/Card?')) { const inv = db.invoices.find(i => i.id === id); if(inv) { inv.status = 'paid'; inv.paidDate = new Date().toISOString(); saveDB(); router('dashboard'); showToast('Payment Successful', 'success'); } } };
         window.openReqMaintPopup = () => {
             const user = getCurrentUser();
             const content = `<div class="popup-overlay open"><div class="popup-content"><h2>Report Issue</h2><form onsubmit="handleRequestSubmit(event)"><div class="form-group"><label class="form-label">Description</label><textarea name="desc" class="form-input" rows="4" required></textarea></div><button class="btn btn-danger" style="width:100%">Submit</button></form></div></div>`;
@@ -1014,31 +1264,10 @@
             saveDB(); closePopup(); router('dashboard'); showToast('Request Sent', 'success');
         };
 
-        window.downloadReceipt = (invId) => {
-            const { jsPDF } = window.jspdf;
-            const inv = db.invoices.find(i => i.id === invId);
-            const tenant = db.users.find(u => u.id === inv.tenantId);
-            const landlord = db.users.find(u => u.id === tenant.landlordId);
-            if(!inv) return;
-            const doc = new jsPDF();
-            doc.setFillColor(0, 0, 0); doc.rect(0, 0, 210, 40, 'F');
-            doc.setTextColor(255, 255, 255); doc.setFontSize(22); doc.text("PropMan KE", 20, 20);
-            doc.setFontSize(12); doc.text("Official Property Management System", 20, 28);
-            doc.saveGraphicsState();
-            doc.setTextColor(200, 200, 200); doc.setFontSize(40); doc.text("PAID", 105, 150, { align: 'center', angle: 45 });
-            doc.restoreGraphicsState();
-            doc.setTextColor(0, 0, 0); doc.setFontSize(12);
-            doc.text(`Receipt #: ${inv.id.toUpperCase()}`, 20, 50); doc.text(`Date: ${new Date(inv.paidDate).toLocaleDateString()}`, 150, 50, { align: 'right' });
-            doc.text(`Landlord: ${landlord.name}`, 20, 60); doc.text(`Tenant: ${tenant.name}`, 20, 70);
-            doc.autoTable({ startY: 90, head: [['Description', 'Date Paid', 'Amount']], body: [[inv.description, new Date(inv.paidDate).toLocaleDateString(), formatCurrency(inv.amount)]], theme: 'grid', headStyles: { fillColor: [0, 102, 0] } });
-            doc.setFontSize(10); doc.setTextColor(100); doc.text("Developed by philpeace", 20, 280);
-            doc.save(`Receipt_${inv.id}.pdf`);
-        };
-
         // ==========================================
-        // ADMIN & GLOBAL HELPERS
+        // ADMIN HELPERS & OTHER VIEWS
         // ==========================================
-        function renderAdminDashboard(user) { return `<div class="fade-in"><h2>Admin Overview</h2><div class="grid-3" style="margin-top:2rem;"><div class="card stat-card"><div><h3>${db.users.length}</h3><p>Total Users</p></div></div><div class="card stat-card" style="border-color:var(--ke-red)"><div><h3>${db.properties.filter(p=>p.status==='pending').length}</h3><p>Pending Listings</p></div></div></div></div>`; }
+        function renderAdminDashboard(user) { return `<div class="fade-in"><h2>Admin Overview</h2><div class="grid-3" style="margin-top:2rem;"><div class="card stat-card"><div><h3>${db.users.length}</h3><p>Total Users</p></div></div><div class="card stat-card" style="border-color:var(--ke-red)"><div><h3>${db.properties.filter(p=>p.status==='pending').length}</h3><p>Pending Listings</p></div></div></div>`; }
         function renderAllListings(user) {
             return `<div class="fade-in"><h2>All System Properties</h2><div class="card" style="margin-top:1.5rem;"><div class="table-container"><table>
                 <thead><tr><th>Title</th><th>Owner</th><th>Price</th><th>Location</th><th>Status</th></tr></thead><tbody>
@@ -1050,16 +1279,11 @@
             const totalRevenue = paidInvoices.reduce((sum, inv) => sum + parseFloat(inv.amount), 0);
             const thisMonth = new Date().getMonth();
             const monthlyRevenue = paidInvoices.filter(i => new Date(i.paidDate).getMonth() === thisMonth).reduce((sum, inv) => sum + parseFloat(inv.amount), 0);
-
             return `<div class="fade-in"><h2>Revenue Collection</h2><div class="grid-3" style="margin-top:2rem;">
                 <div class="card stat-card"><div><h3>${formatCurrency(totalRevenue)}</h3><p>Total Revenue</p></div></div>
                 <div class="card stat-card" style="border-color:var(--ke-red)"><div><h3>${formatCurrency(monthlyRevenue)}</h3><p>This Month</p></div></div>
                 <div class="card stat-card"><div><h3>${paidInvoices.length}</h3><p>Total Transactions</p></div></div>
-            </div>
-            <div class="card" style="margin-top:2rem;"><h3>Recent Payments</h3><div class="table-container"><table>
-                <thead><tr><th>Date</th><th>Tenant</th><th>Amount</th></tr></thead><tbody>
-                    ${paidInvoices.slice(-10).map(inv => { const tenant = db.users.find(u => u.id === inv.tenantId); return `<tr><td>${new Date(inv.paidDate).toLocaleDateString()}</td><td>${tenant ? tenant.name : 'Unknown'}</td><td>${formatCurrency(inv.amount)}</td></tr>`; }).join('') || '<tr><td colspan="3">No payments recorded.</td></tr>'}
-                </tbody></table></div></div></div>`;
+            </div><div class="card" style="margin-top:2rem;"><h3>Recent Payments</h3><div class="table-container"><table><thead><tr><th>Date</th><th>Tenant</th><th>Amount</th></tr></thead><tbody>${paidInvoices.slice(-10).map(inv => { const tenant = db.users.find(u => u.id === inv.tenantId); return `<tr><td>${new Date(inv.paidDate).toLocaleDateString()}</td><td>${tenant ? tenant.name : 'Unknown'}</td><td>${formatCurrency(inv.amount)}</td></tr>`; }).join('') || '<tr><td colspan="3">No payments recorded.</td></tr>'}</tbody></table></div></div></div>`;
         }
         function renderApprovals(user) {
             const pending = db.properties.filter(p => p.status === 'pending');
@@ -1074,26 +1298,84 @@
         function renderLandlords(user) {
             const landlords = db.users.filter(u => u.role === 'landlord');
             return `<div class="fade-in"><h2>Landlord Management</h2><div class="card" style="margin-top:1.5rem;">
-                <table><thead><tr><th>Name</th><th>Status</th><th>Action</th></tr></thead><tbody>
-                    ${landlords.map(l => `<tr><td>${l.name}</td><td>${getStatusBadge(l.status)}</td>
-                    <td>${l.status === 'pending' ? `<button class="btn btn-primary btn-sm" onclick="approveLandlord('${l.id}')">Activate</button>` : ''}
-                    <button class="btn btn-danger btn-sm" onclick="deleteUser('${l.id}')">Delete</button></td></tr>`).join('')}
-                </tbody></table></div></div>`;
+                <p style="margin-bottom:1rem; color:var(--text-muted);">Manage landlord accounts and manually upgrade their subscription plans here.</p>
+                <table><thead><tr><th>Name</th><th>Status</th><th>Current Plan</th><th>Change Plan</th><th>Action</th></tr></thead><tbody>
+                    ${landlords.map(l => `
+                        <tr>
+                            <td>${l.name}</td>
+                            <td>${getStatusBadge(l.status)}</td>
+                            <td><span class="badge badge-approved">${PLANS[l.plan] ? PLANS[l.plan].name : 'Free'}</span></td>
+                            <td>
+                                <select onchange="changePlan('${l.id}', this.value)" class="form-input" style="padding:5px; width:130px;">
+                                    <option value="free" ${l.plan === 'free' ? 'selected' : ''}>Free</option>
+                                    <option value="basic" ${l.plan === 'basic' ? 'selected' : ''}>Basic</option>
+                                    <option value="premium" ${l.plan === 'premium' ? 'selected' : ''}>Premium</option>
+                                </select>
+                            </td>
+                            <td><button class="btn btn-sm btn-danger" onclick="deleteUser('${l.id}')">Delete</button></td>
+                        </tr>`
+                    ).join('')}
+                </tbody></table>
+                <div style="margin-top:1rem; padding:1rem; background:#f0fdf4; border-radius:12px; font-size:0.9rem; color:var(--ke-green);">
+                    <i class="fa-solid fa-info-circle"></i> <strong>Note:</strong> Changing a plan here simulates payment confirmation. In production, integrate M-Pesa API.
+                </div>
+            </div></div>`;
         }
+        window.changePlan = (userId, newPlan) => {
+            const u = db.users.find(x => x.id === userId);
+            if(u) {
+                u.plan = newPlan;
+                saveDB();
+                showToast(`Plan updated to ${PLANS[newPlan].name}`, 'success');
+                router('landlords'); // Refresh list
+            }
+        };
         
-        window.deleteProp = (id) => { if(confirm('Delete?')) { db.properties = db.properties.filter(p => p.id !== id); saveDB(); router('properties'); }};
         window.approveProp = (id) => { const p = db.properties.find(x => x.id === id); if(p) { p.status = 'approved'; saveDB(); router('approvals'); }};
         window.approveLandlord = (id) => { const u = db.users.find(x => x.id === id); if(u) { u.status = 'active'; saveDB(); router('landlords'); }};
-        window.deleteUser = (id) => { if(confirm('Delete user?')) { db.users = db.users.filter(u => u.id !== id); saveDB(); router('tenants'); }};
-        window.updateMaintStatus = (id, status) => { const m = db.maintenance.find(x => x.id === id); if(m) { m.status = status; saveDB(); router('maintenance'); }};
-        window.deleteMaint = (id) => { if(confirm('Delete?')) { db.maintenance = db.maintenance.filter(m => m.id !== id); saveDB(); router('maintenance'); }};
         
-        function getPropTitle(id) { const p = db.properties.find(x => x.id === id); return p ? p.title : 'Unknown Property'; }
         function getStatusBadge(s) { if(s === 'pending') return '<span class="badge badge-pending">Pending</span>'; if(s === 'active' || s === 'approved') return '<span class="badge badge-approved">Active</span>'; return '<span class="badge badge-due">Inactive</span>'; }
         function closePopup() { document.getElementById('popup-container').innerHTML = ''; }
         function showToast(msg) { const box = document.getElementById('toast-box'); const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i class="fa-solid fa-check"></i> ${msg}`; box.appendChild(t); setTimeout(() => t.remove(), 3000); }
+        function getPropTitle(id) { const p = db.properties.find(x => x.id === id); return p ? p.title : 'Unknown Property'; }
 
+        // ==========================================
+        // ROUTING LOGIC (UPDATED FOR PRIVILEGES)
+        // ==========================================
         function getPrivateView(view, user, param) {
+            // If user is landlord, check privileges before returning view
+            if(user.role === 'landlord') {
+                const plan = PLANS[user.plan];
+                
+                // Privilege Check: Transactions
+                if(view === 'transactions' && !plan.transactions) {
+                    return `<div class="fade-in"><h2>Locked</h2><div class="card" style="padding:4rem; text-align:center;">
+                        <i class="fa-solid fa-lock" style="font-size:3rem; color:var(--danger); margin-bottom:1rem;"></i>
+                        <h3>Upgrade Required</h3>
+                        <p>Transactions are available on <strong>Basic</strong> and <strong>Premium</strong> plans.</p>
+                        <button class="btn btn-upgrade" onclick="router('home', 'pricing')">View Plans</button>
+                    </div></div>`;
+                }
+                // Privilege Check: Maintenance
+                if(view === 'maintenance' && !plan.maintenance) {
+                    return `<div class="fade-in"><h2>Locked</h2><div class="card" style="padding:4rem; text-align:center;">
+                        <i class="fa-solid fa-lock" style="font-size:3rem; color:var(--danger); margin-bottom:1rem;"></i>
+                        <h3>Upgrade Required</h3>
+                        <p>Maintenance is available on <strong>Basic</strong> and <strong>Premium</strong> plans.</p>
+                        <button class="btn btn-upgrade" onclick="router('home', 'pricing')">View Plans</button>
+                    </div></div>`;
+                }
+                // Privilege Check: Chat
+                if(view === 'chat' && !plan.chat) {
+                    return `<div class="fade-in"><h2>Locked</h2><div class="card" style="padding:4rem; text-align:center;">
+                        <i class="fa-solid fa-lock" style="font-size:3rem; color:var(--danger); margin-bottom:1rem;"></i>
+                        <h3>Upgrade Required</h3>
+                        <p>Chat is available on <strong>Basic</strong> and <strong>Premium</strong> plans.</p>
+                        <button class="btn btn-upgrade" onclick="router('home', 'pricing')">View Plans</button>
+                    </div></div>`;
+                }
+            }
+
             if (user.role === 'admin') { if (view === 'admin-dashboard') return renderAdminDashboard(user); if (view === 'approvals') return renderApprovals(user); if (view === 'landlords') return renderLandlords(user); if (view === 'listings') return renderAllListings(user); if (view === 'revenue') return renderRevenue(user); if (view === 'chat') return renderChat(user, param); }
             if (user.role === 'landlord') { if (view === 'dashboard') return renderLandlordDashboard(user); if (view === 'properties') return renderProperties(user); if (view === 'tenants') return renderTenants(user); if (view === 'transactions') return renderTransactions(user); if (view === 'maintenance') return renderMaintenance(user); if (view === 'chat') return renderChat(user, param); }
             if (user.role === 'tenant') { if (view === 'dashboard') return renderTenantDashboard(user); if (view === 'listings') { setTimeout(() => renderListings(user.id), 10); return getPublicView('listings'); } }
